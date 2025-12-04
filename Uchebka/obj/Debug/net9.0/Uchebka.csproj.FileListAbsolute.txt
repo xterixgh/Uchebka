@@ -169,3 +169,4 @@ C:\Users\xteri\RiderProjects\Uchebka\Uchebka\obj\Debug\net9.0\Uchebka.pdb
 C:\Users\xteri\RiderProjects\Uchebka\Uchebka\obj\Debug\net9.0\Uchebka.genruntimeconfig.cache
 C:\Users\xteri\RiderProjects\Uchebka\Uchebka\obj\Debug\net9.0\ref\Uchebka.dll
 C:\Users\xteri\RiderProjects\Uchebka\Uchebka\bin\Debug\net9.0\Avalonia.Controls.DataGrid.dll
+C:\Users\xteri\RiderProjects\Uchebka\Uchebka\obj\Debug\net9.0\Uchebka.sourcelink.json
