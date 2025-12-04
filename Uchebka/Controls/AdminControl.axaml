@@ -1,0 +1,124 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Uchebka.Controls.AdminControl">
+    
+    <TabControl>
+        <TabItem Header="👥 Студенты">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+        
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <Button Name="AddStudentBtn" Content="➕ Добавить" Click="AddStudent_Click"/>
+                    <Button Name="EditStudentBtn" Content="✏️ Изменить" Click="EditStudent_Click"/>
+                    <Button Name="DeleteStudentBtn" Content="🗑️ Удалить" Click="DeleteStudent_Click"/>
+                    <TextBox Name="SearchStudentTextBox" Width="200" Watermark="Поиск по фамилии..."
+                             TextChanged="SearchStudentTextBox_TextChanged"/>
+                    <Button Content="Очистить" Click="ClearStudentSearch_Click"/>
+                </StackPanel>
+        
+                <DataGrid Grid.Row="1" Name="StudentsDataGrid" AutoGenerateColumns="False" 
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Рег. номер" Binding="{Binding RegNumber}" Width="80"/>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="150"/>
+                        <DataGridTextColumn Header="Специальность" 
+                                            Binding="{Binding SpecialtyNumberNavigation.Direction}" 
+                                            Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+        
+        <TabItem Header="📚 Экзамены">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <Button Content="➕ Назначить экзамен" Click="AddExam_Click"/>
+                    <Button Content="✏️ Изменить оценку" Click="EditGrade_Click"/>
+                    <Button Content="🗑️ Удалить экзамен" Click="DeleteExam_Click"/>
+                    <TextBox Name="SearchExamTextBox" Width="200" Watermark="Поиск по студенту..."
+                             TextChanged="SearchExamTextBox_TextChanged"/>
+                    <Button Content="Очистить" Click="ClearExamSearch_Click"/>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="1" Name="ExamsDataGrid" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Студент" Binding="{Binding RegNumberNavigation.LastName}" Width="150"/>
+                        <DataGridTextColumn Header="Дисциплина" Binding="{Binding DisciplineCodeNavigation.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Дата" 
+                                          Binding="{Binding Date, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                          Width="100"/>
+                        <DataGridTextColumn Header="Аудитория" Binding="{Binding Classroom}" Width="80"/>
+                        <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}" Width="80"/>
+                        <DataGridTextColumn Header="Преподаватель" 
+                                          Binding="{Binding TabNumberNavigation.LastName}" 
+                                          Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+        
+        <TabItem Header="📖 Дисциплины">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <Button Content="➕ Добавить дисциплину" Click="AddDiscipline_Click"/>
+                    <Button Content="✏️ Изменить" Click="EditDiscipline_Click"/>
+                    <Button Content="🗑️ Удалить дисциплину" Click="DeleteDiscipline_Click"/>
+                    <TextBox Name="SearchDisciplineTextBox" Width="200" Watermark="Поиск по названию..."
+                             TextChanged="SearchDisciplineTextBox_TextChanged"/>
+                    <Button Content="Очистить" Click="ClearDisciplineSearch_Click"/>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="1" Name="DisciplinesDataGrid" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="80"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Объем (час)" Binding="{Binding Volume}" Width="100"/>
+                        <DataGridTextColumn Header="Кафедра" Binding="{Binding Executor}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+        
+        <TabItem Header="👨‍🏫 Преподаватели">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <Button Content="➕ Добавить преподавателя" Click="AddTeacher_Click"/>
+                    <Button Content="✏️ Изменить" Click="EditTeacher_Click"/>
+                    <Button Content="🗑️ Удалить преподавателя" Click="DeleteTeacher_Click"/>
+                    <TextBox Name="SearchTeacherTextBox" Width="200" Watermark="Поиск по фамилии..."
+                             TextChanged="SearchTeacherTextBox_TextChanged"/>
+                    <Button Content="Очистить" Click="ClearTeacherSearch_Click"/>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="1" Name="TeachersDataGrid" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Таб. номер" Binding="{Binding TabNumber}" Width="80"/>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding TabNumberNavigation.LastName}" Width="150"/>
+                        <DataGridTextColumn Header="Должность" Binding="{Binding TabNumberNavigation.Position}" Width="150"/>
+                        <DataGridTextColumn Header="Зарплата" Binding="{Binding TabNumberNavigation.Salary}" Width="100"/>
+                        <DataGridTextColumn Header="Звание" Binding="{Binding Rank}" Width="150"/>
+                        <DataGridTextColumn Header="Степень" Binding="{Binding Degree}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

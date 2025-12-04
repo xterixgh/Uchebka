@@ -1,0 +1,59 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Uchebka.Controls.LoginControl">
+    
+    <Grid Background="White">
+        <Border Width="360" Height="320" 
+                Background="#f8f9fa"
+                BorderBrush="#dee2e6" BorderThickness="1"
+                CornerRadius="8"
+                VerticalAlignment="Center" HorizontalAlignment="Center">
+            
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,30">
+                    <TextBlock Text="🏫"
+                               FontSize="32"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Школьный портал"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#2c3e50"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                    <TextBlock Text="Логин" FontSize="13" Margin="0,0,0,5"/>
+                    <TextBox Name="LoginTextBox" Padding="12,10" FontSize="14"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="2" Margin="0,0,0,30">
+                    <TextBlock Text="Пароль" FontSize="13" Margin="0,0,0,5"/>
+                    <TextBox Name="PasswordTextBox" Padding="12,10" FontSize="14" PasswordChar="•"/>
+                </StackPanel>
+                
+                <Button Grid.Row="3"
+                        Content="Войти"
+                        Height="44"
+                        Background="#3498db"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Click="LoginButton_Click"/>
+                
+                <TextBlock Grid.Row="4" Name="ErrorTextBlock"
+                           Foreground="#e74c3c"
+                           FontSize="12"
+                           Margin="0,15,0,0"
+                           HorizontalAlignment="Center"
+                           IsVisible="False"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

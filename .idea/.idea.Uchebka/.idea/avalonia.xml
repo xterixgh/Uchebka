@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Uchebka/App.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/AdminControl.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/CRUDDiscipline.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/CRUDExam.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/CRUDStudent.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/CRUDTeacher.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/DepartmentHeadControl.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/EditAndCreateStudent.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/EditGrade.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/LoginControl.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/StudentControl.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/Controls/TeacherControl.axaml" value="Uchebka/Uchebka.csproj" />
+        <entry key="Uchebka/MainWindow.axaml" value="Uchebka/Uchebka.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

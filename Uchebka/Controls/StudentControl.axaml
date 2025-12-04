@@ -1,0 +1,124 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Uchebka.Controls.StudentControl">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="White" 
+                BorderBrush="#e0e0e0" 
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="0,0,0,10"
+                Padding="15">
+            
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="📚" FontSize="18"/>
+                        <TextBlock Text="Мои экзамены" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   Foreground="#2c3e50"/>
+                    </StackPanel>
+                    
+                    <TextBox Name="SearchExamTextBox" 
+                             Width="200" 
+                             Margin="20,0,0,0"
+                             Watermark="Поиск по дисциплине..."
+                             Padding="8,6"
+                             TextChanged="SearchExamTextBox_TextChanged"/>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="1" 
+                          Name="ExamsDataGrid" 
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          BorderThickness="0"
+                          Background="Transparent">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дисциплина" 
+                                          Binding="{Binding DisciplineCodeNavigation.Name}" 
+                                          Width="*"/>
+                        <DataGridTextColumn Header="Дата" 
+                                          Binding="{Binding Date, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                          Width="100"/>
+                        <DataGridTextColumn Header="Оценка" 
+                                          Binding="{Binding Grade}" 
+                                          Width="80"/>
+                        <DataGridTextColumn Header="Аудитория" 
+                                          Binding="{Binding Classroom}" 
+                                          Width="100"/>
+                        <DataGridTextColumn Header="Преподаватель" 
+                                          Binding="{Binding TabNumberNavigation.LastName}" 
+                                          Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+        
+        <!-- Карточка дисциплин -->
+        <Border Grid.Row="1"
+                Background="White" 
+                BorderBrush="#e0e0e0" 
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="15">
+            
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="📖" FontSize="18"/>
+                        <TextBlock Text="Все дисциплины" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   Foreground="#2c3e50"/>
+                    </StackPanel>
+                    
+                    <TextBox Name="SearchDisciplineTextBox" 
+                             Width="200" 
+                             Margin="20,0,0,0"
+                             Watermark="Поиск по названию..."
+                             Padding="8,6"
+                             TextChanged="SearchDisciplineTextBox_TextChanged"/>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="1" 
+                          Name="DisciplinesDataGrid" 
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          BorderThickness="0"
+                          Background="Transparent">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" 
+                                          Binding="{Binding Name}" 
+                                          Width="*"/>
+                        <DataGridTextColumn Header="Код" 
+                                          Binding="{Binding Code}" 
+                                          Width="80"/>
+                        <DataGridTextColumn Header="Объем часов" 
+                                          Binding="{Binding Volume}" 
+                                          Width="100"/>
+                        <DataGridTextColumn Header="Кафедра" 
+                                          Binding="{Binding Executor}" 
+                                          Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

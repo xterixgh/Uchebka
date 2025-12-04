@@ -1,0 +1,83 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Uchebka.Controls.TeacherControl">
+    
+    <Grid Margin="10">
+        <TabControl>
+            <TabItem Header="📖 Мои дисциплины">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                        <TextBox Name="SearchDisciplineTextBox" 
+                                 Width="250" 
+                                 Watermark="Поиск по названию дисциплины..."
+                                 Padding="8,6"
+                                 TextChanged="SearchDisciplineTextBox_TextChanged"/>
+                        <Button Content="Очистить" 
+                                Background="#ecf0f1" 
+                                Foreground="#2c3e50"
+                                Padding="12,6"
+                                Click="ClearDisciplineSearch_Click"/>
+                    </StackPanel>
+                    
+                    <DataGrid Grid.Row="1" Name="MyDisciplinesDataGrid" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="80"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Объем часов" Binding="{Binding Volume}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            
+            <TabItem Header="👨‍🎓 Мои студенты">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                        <TextBox Name="SearchStudentTextBox" 
+                                 Width="250" 
+                                 Watermark="Поиск по фамилии студента..."
+                                 Padding="8,6"
+                                 TextChanged="SearchStudentTextBox_TextChanged"/>
+                        <Button Content="Очистить" 
+                                Background="#ecf0f1" 
+                                Foreground="#2c3e50"
+                                Padding="12,6"
+                                Click="ClearStudentSearch_Click"/>
+                    </StackPanel>
+                    
+                    <DataGrid Grid.Row="1" Name="MyStudentsDataGrid" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Студент" Binding="{Binding RegNumberNavigation.LastName}" Width="150"/>
+                            <DataGridTextColumn Header="Дисциплина" Binding="{Binding DisciplineCodeNavigation.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Дата" 
+                                              Binding="{Binding Date, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                              Width="100"/>
+                            <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}" Width="80"/>
+                            <DataGridTemplateColumn Header="Действия" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Изменить оценку" 
+                                                Click="EditGrade_Click"
+                                                Padding="8,4"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

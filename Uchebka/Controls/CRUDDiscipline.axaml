@@ -1,0 +1,58 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Uchebka.Controls.CRUDDiscipline"
+        Title="Дисциплина"
+        Width="400" Height="450"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Дисциплина" 
+                   FontSize="18" FontWeight="Bold" 
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Spacing="15">
+            <StackPanel>
+                <TextBlock Text="Код" FontSize="12" Foreground="#666"/>
+                <TextBox Name="CodeTextBox" IsReadOnly="True" 
+                         Padding="8" Background="#f5f5f5"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Название *" FontSize="12" Foreground="#666"/>
+                <TextBox Name="NameTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Объем (часов)" FontSize="12" Foreground="#666"/>
+                <TextBox Name="VolumeTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Кафедра" FontSize="12" Foreground="#666"/>
+                <ComboBox Name="ExecutorComboBox" Padding="8">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+            <Button Name="SaveButton" Content="Сохранить" 
+                    Background="#1976d2" Foreground="White" 
+                    Padding="15,8" Click="SaveButtonClick"/>
+            <Button Name="CancelButton" Content="Отмена" 
+                    Background="#f5f5f5" Foreground="#333" 
+                    Padding="15,8" Click="CancelButtonClick"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,85 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="Uchebka.Controls.CRUDTeacher">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Преподаватель" 
+                   FontSize="18" FontWeight="Bold" 
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Spacing="15">
+            <StackPanel>
+                <TextBlock Text="Таб. номер" FontSize="12" Foreground="#666"/>
+                <TextBox Name="TabNumberTextBox" IsReadOnly="True" 
+                         Padding="8" Background="#f5f5f5"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Фамилия *" FontSize="12" Foreground="#666"/>
+                <TextBox Name="LastNameTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Должность" FontSize="12" Foreground="#666"/>
+                <TextBox Name="PositionTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Зарплата" FontSize="12" Foreground="#666"/>
+                <TextBox Name="SalaryTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Звание" FontSize="12" Foreground="#666"/>
+                <TextBox Name="RankTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Ученая степень" FontSize="12" Foreground="#666"/>
+                <TextBox Name="DegreeTextBox" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Кафедра" FontSize="12" Foreground="#666"/>
+                <ComboBox Name="DepartmentComboBox" Padding="8">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Начальник" FontSize="12" Foreground="#666"/>
+                <ComboBox Name="ChiefComboBox" Padding="8">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                                <Run Text="{Binding TabNumber}"/> - <Run Text="{Binding LastName}"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+            <Button Name="SaveButton" Content="Сохранить" 
+                    Background="#1976d2" Foreground="White" 
+                    Padding="15,8" Click="SaveButtonClick"/>
+            <Button Name="CancelButton" Content="Отмена" 
+                    Background="#f5f5f5" Foreground="#333" 
+                    Padding="15,8" Click="CancelButtonClick"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
